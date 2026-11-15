@@ -224,6 +224,21 @@ html:not(.go) #rd{display:none}
 #rdMini.need #rdVid,#rdMini.need #rdVid iframe{width:320px;height:180px}
 #rdMini.need #rdTap{display:block}
 @media (max-height:500px){#rdMini.need #rdVid,#rdMini.need #rdVid iframe{width:256px;height:144px}}
+#chef{position:fixed;z-index:11;left:0;right:0;top:0;bottom:0;margin:auto;height:fit-content;width:min(560px,94vw);background:#f1efeb;color:#111;border:8px solid #000;box-shadow:13px 13px 0 #FD1D1D;padding:12px 18px 16px;text-align:center;visibility:hidden;direction:rtl}
+#chef h3{font-size:44px;line-height:1;margin:0 0 6px}
+#chefC{display:block;width:100%;height:auto;border:4px solid #000;background:#f1efeb}
+#chefT{font-size:34px;line-height:1.1;margin:8px 0 6px;min-height:38px}
+#chefBar{position:relative;height:30px;background:#111;border:5px solid #000;margin:0 4px 6px;visibility:hidden}
+#chefZ{position:absolute;top:0;bottom:0;background:#2e9c5a}
+#chefM{position:absolute;top:-6px;bottom:-6px;width:8px;background:#f3e03b;border:2px solid #000;margin-right:-4px}
+#chefL{position:absolute;left:6px;top:-2px;font-size:26px;color:#fff;text-decoration:none}
+#chefK{display:flex;align-items:center;gap:8px;font-size:24px;margin:0 4px 8px;visibility:hidden}
+#chefK i{flex:1;height:12px;background:#c9c4ba;border:3px solid #000;position:relative}
+#chefK i b{position:absolute;right:0;top:0;bottom:0;width:0;background:#8a5a30}
+#chefK.hot i b{background:#FD1D1D}
+#chefBtns{display:flex;gap:10px;justify-content:center}
+#chefBtns button{font:inherit;font-size:30px;padding:4px 22px 8px;background:#000;color:#fff;border:0;box-shadow:5px 5px 0 #FD1D1D;cursor:pointer}
+#chefBtns #chefS{background:#f3e03b;color:#111;box-shadow:5px 5px 0 #000}
 
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -424,7 +439,7 @@ const SFX={tick(){tone(2300,.012,'square',.012)},hop(){tone(240,.14,'sine',.12,6
 // state and physics
 const SP={acc:8.2,sprint:13.5,max:11.5,maxS:17.5,brake:21,coast:1.05,grav:21,jump:6.6};
 const st={x:60,z:181,y:0,vy:0,h:0,v:0,lean:0,steer:0,pitch:0,air:false,airT:0,spin:0,crank:0,wheel:0,squash:0,shake:0,fov:58,got:0,tickA:0,hitCD:0,wob:0,started:false,time:0,yelling:0};
-const keys={};const on=(e,v)=>{if(e.target&&e.target.tagName==='INPUT')return;if(window.RADIO&&RADIO.key(e,v))return;if(window.NAC&&NAC.key(e,v))return;if(window.PH&&PH.photo&&PH.key(e,v))return;const c=e.code;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(c))e.preventDefault();keys[c]=v;if(v&&c==='KeyM'&&mg){muted=!muted;mg.gain.value=muted?0:1}if(v&&c==='KeyR'&&st.started&&mode==='ride'&&!menuOpen&&!job.cine&&!['end','report','go'].includes(job.state))respawn();if(v&&c==='Enter'&&!e.repeat){if(ui('#dqDone').style.visibility==='visible')ui('#dqOk').click();else if(getComputedStyle(ui('#result')).visibility==='visible')ui('#resA').click()}if(v&&c==='KeyE'&&!e.repeat&&!menuOpen){if(job.state==='ring'||!ballDown())pressE()}if(!v&&c==='KeyE')ballUp();if(v&&c==='KeyQ'&&!e.repeat&&!menuOpen&&job.state==='ring')decline(false);if(v&&job.burgerOn&&!e.repeat&&/^(Digit|Numpad)[1-6]$/.test(c))burgerKey(+c.slice(-1)-1);if(v&&c==='KeyF'&&!e.repeat&&mode==='ride')fKey();if(v&&c==='Space'&&!e.repeat&&mode==='ride'&&!menuOpen)st.jq=true;if(v&&c==='Tab'){e.preventDefault();if(!e.repeat)toggleMenu()}if(v&&c==='Escape'&&menuOpen)toggleMenu();if(v&&c==='KeyH'&&!e.repeat){if(mode==='ride'&&!menuOpen&&!st.onFoot){const D=save.daily;D.bell=D.bell||[];const i=WK.findIndex((w,k)=>!D.bell.includes(k)&&Math.hypot(w.x-st.x,w.z-st.z)<9);if(i>=0){D.bell.push(i);dq('bell');WK[i].dodge=1.6;WK[i].stop=0}}if(st.onFoot||mode!=='ride')return;if(job.state==='out'&&job.m&&job.m.bell)job.m.bell();tone(2100,.09,'sine',.07);tone(2100,.13,'sine',.06,null,.14)}};addEventListener('keydown',e=>on(e,true));addEventListener('keyup',e=>on(e,false));addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
+const keys={};const on=(e,v)=>{if(e.target&&e.target.tagName==='INPUT')return;if(window.CHEF&&CHEF.key(e,v))return;if(window.RADIO&&RADIO.key(e,v))return;if(window.NAC&&NAC.key(e,v))return;if(window.PH&&PH.photo&&PH.key(e,v))return;const c=e.code;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(c))e.preventDefault();keys[c]=v;if(v&&c==='KeyM'&&mg){muted=!muted;mg.gain.value=muted?0:1}if(v&&c==='KeyR'&&st.started&&mode==='ride'&&!menuOpen&&!job.cine&&!['end','report','go'].includes(job.state))respawn();if(v&&c==='Enter'&&!e.repeat){if(ui('#dqDone').style.visibility==='visible')ui('#dqOk').click();else if(getComputedStyle(ui('#result')).visibility==='visible')ui('#resA').click()}if(v&&c==='KeyE'&&!e.repeat&&!menuOpen){if(job.state==='ring'||!ballDown())pressE()}if(!v&&c==='KeyE')ballUp();if(v&&c==='KeyQ'&&!e.repeat&&!menuOpen&&job.state==='ring')decline(false);if(v&&job.burgerOn&&!e.repeat&&/^(Digit|Numpad)[1-6]$/.test(c))burgerKey(+c.slice(-1)-1);if(v&&c==='KeyF'&&!e.repeat&&mode==='ride')fKey();if(v&&c==='Space'&&!e.repeat&&mode==='ride'&&!menuOpen)st.jq=true;if(v&&c==='Tab'){e.preventDefault();if(!e.repeat)toggleMenu()}if(v&&c==='Escape'&&menuOpen)toggleMenu();if(v&&c==='KeyH'&&!e.repeat){if(mode==='ride'&&!menuOpen&&!st.onFoot){const D=save.daily;D.bell=D.bell||[];const i=WK.findIndex((w,k)=>!D.bell.includes(k)&&Math.hypot(w.x-st.x,w.z-st.z)<9);if(i>=0){D.bell.push(i);dq('bell');WK[i].dodge=1.6;WK[i].stop=0}}if(st.onFoot||mode!=='ride')return;if(job.state==='out'&&job.m&&job.m.bell)job.m.bell();tone(2100,.09,'sine',.07);tone(2100,.13,'sine',.06,null,.14)}};addEventListener('keydown',e=>on(e,true));addEventListener('keyup',e=>on(e,false));addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 const kF=()=>keys.KeyW||keys.ArrowUp,kB=()=>keys.KeyS||keys.ArrowDown,kL=()=>keys.KeyA||keys.ArrowLeft,kR=()=>keys.KeyD||keys.ArrowRight,kS=()=>keys.ShiftLeft||keys.ShiftRight;
 function respawn(){if(st.onFoot)remount(true);Object.assign(st,{x:60,z:181,y:groundH(60,181),vy:0,h:0,v:0,lean:0,steer:0,air:false,airT:0,spin:0,shake:0,wob:0})}
 let popTl=null;function pop(s,col='#F3E03B',big=88){const e=$('#pop');e.textContent=s;e.style.color=col;e.style.fontSize=big+'px';popTl&&popTl.kill();popTl=gsap.timeline().fromTo(e,{autoAlpha:0,scale:2.3,rotation:-6,xPercent:0},{autoAlpha:1,scale:1,rotation:-2,duration:.13,ease:'power4.in'}).to(e,{autoAlpha:0,y:-18,duration:.22,delay:.85}).set(e,{y:0})}
@@ -443,7 +458,7 @@ function update(dt){st.time+=dt;st.hitCD=Math.max(0,st.hitCD-dt);FT.busy=Math.ma
  const ctl=st.started&&!['end','report','go'].includes(job.state),f=ctl&&kF(),b=ctl&&kB(),l=ctl&&kL(),rr=ctl&&kR(),s=ctl&&kS(),steerI=ctl&&window.__ax!=null?-window.__ax:(l?1:0)-(rr?1:0);
  if(!ctl||st.air)st.jq=false;
  // ground speed
- if(!st.air){const inSand=st.z>151,max=(s&&f?SP.maxS:SP.max)*(inSand?.84:1)*(st.drink>0?1.1:1)*(job.pack?.78:1);if(f)st.v+=(s?SP.sprint:SP.acc)*dt*(1-Math.max(0,st.v)/(max*1.03));else if(b)st.v-=(st.v>0?SP.brake:9)*dt;else st.v-=Math.sign(st.v)*Math.min(Math.abs(st.v),SP.coast*dt);st.v=clamp(st.v,-4.5,SP.maxS+1)}
+ if(!st.air){const inSand=st.z>151,max=(s&&f?SP.maxS:SP.max)*(inSand?.84:1)*(st.drink>0?1.1:1)*(job.pack?.78:1)*(job.m&&job.m.slowF&&job.state==='out'?job.m.slowF():1);if(f)st.v+=(s?SP.sprint:SP.acc)*dt*(1-Math.max(0,st.v)/(max*1.03));else if(b)st.v-=(st.v>0?SP.brake:9)*dt;else st.v-=Math.sign(st.v)*Math.min(Math.abs(st.v),SP.coast*dt);st.v=clamp(st.v,-4.5,SP.maxS+1)}
  // steering gets heavier at speed; a real lean follows it
  const sp=Math.abs(st.v),rate=st.air?3.7:lerp(2.6,1.42,clamp(sp/SP.maxS,0,1))*(SP.turn||1)*clamp(sp/1.6,.25,1)*Math.sign(st.v||1);st.steer=damp(st.steer,steerI,st.air?5:9,dt);const dh=st.steer*rate*dt;st.h+=dh;if(st.air)st.spin+=dh;
  const targLean=-st.steer*clamp(sp/SP.maxS,0,1)*.62;st.lean=damp(st.lean,st.air?st.steer*-.2:targLean,8,dt);
@@ -507,16 +522,16 @@ const SHOPW=17,SHOPD=12,SHOPH=4.6;
 const SKUS=[
  {k:'bamba',n:'במבוש',s:'קלאסי',t:'bag',c:'#f2c21c',c2:'#c8211f',p:5,sec:'a1'},{k:'bamba2',n:'במבוש ענק',s:'שקית משפחתית',t:'bag',c:'#ff8c1a',c2:'#7c0d13',p:12,sec:'a1',big:1},{k:'chips',n:'תפוצ׳יפס',s:'מלח ים',t:'bag',c:'#e73838',c2:'#fff',p:9,sec:'a1'},{k:'wafer',n:'ופל שוקו',s:'חמישייה',t:'box',c:'#6b3a1e',c2:'#f3e03b',p:7,sec:'a1'},{k:'cookie',n:'עוגיות סבתא',s:'כמו פעם',t:'box',c:'#d89b4a',c2:'#5a2c10',p:11,sec:'a1'},{k:'gum',n:'מסטיק מחנה',s:'טעם של פעולה',t:'box',c:'#2a9c8c',c2:'#fff',p:3,sec:'a1',small:1},
  {k:'cola',n:'קולה של השכונה',s:'1.5 ליטר',t:'bottle',c:'#2a120a',c2:'#d9141e',p:8,sec:'a2'},{k:'cola2',n:'קולה אמיתית מאוד',s:'מהדורת הנהגה',t:'bottle',c:'#180a06',c2:'#f3e03b',p:13,sec:'a2'},{k:'juice',n:'מיץ ענבים',s:'לקידוש ולפעולה',t:'bottle',c:'#5a1a5e',c2:'#f1efeb',p:12,sec:'a2'},{k:'water',n:'מי המחסן',s:'שישייה',t:'bottle',c:'#9fd2ea',c2:'#1d5e9c',p:6,sec:'a2'},{k:'soda',n:'סודה',s:'בועות חזקות',t:'can',c:'#d7e8ef',c2:'#1d5e9c',p:3,sec:'a2'},{k:'tea',n:'תה קר',s:'אפרסק',t:'can',c:'#e38b2b',c2:'#fff',p:5,sec:'a2'},{k:'xl',n:'אקסל',s:'אנרגיה',t:'can',c:'#16224f',c2:'#e8eef4',p:9,sec:'a2'},
- {k:'pasta',n:'פסטה',s:'פוזילי',t:'box',c:'#1d5e9c',c2:'#f3e03b',p:7,sec:'a3'},{k:'rice',n:'אורז פרסי',s:'קילו',t:'bag',c:'#e9dfc8',c2:'#2e7a3c',p:10,sec:'a3'},{k:'tuna',n:'טונה',s:'בשמן',t:'can',c:'#2e6ca8',c2:'#fff',p:6,sec:'a3',small:1},{k:'oil',n:'שמן',s:'קנולה',t:'bottle',c:'#d9b83a',c2:'#2e7a3c',p:15,sec:'a3'},{k:'tahini',n:'טחינה',s:'גולמית',t:'tub',c:'#e6d4a6',c2:'#7c0d13',p:14,sec:'a3'},{k:'pickle',n:'מלפפון חמוץ',s:'במלח',t:'can',c:'#4c8a3a',c2:'#f3e03b',p:9,sec:'a3'},{k:'coffee',n:'נס של מדריך',s:'חזק מדי',t:'tub',c:'#2a1a12',c2:'#f1efeb',p:22,sec:'a3'},
+ {k:'pasta',n:'פסטה',s:'פוזילי',t:'box',c:'#1d5e9c',c2:'#f3e03b',p:7,sec:'a3'},{k:'sauce',n:'רסק עגבניות',s:'קופסה',t:'can',c:'#c8211f',c2:'#2e7a3c',p:5,sec:'a3',small:1},{k:'rice',n:'אורז פרסי',s:'קילו',t:'bag',c:'#e9dfc8',c2:'#2e7a3c',p:10,sec:'a3'},{k:'tuna',n:'טונה',s:'בשמן',t:'can',c:'#2e6ca8',c2:'#fff',p:6,sec:'a3',small:1},{k:'oil',n:'שמן',s:'קנולה',t:'bottle',c:'#d9b83a',c2:'#2e7a3c',p:15,sec:'a3'},{k:'tahini',n:'טחינה',s:'גולמית',t:'tub',c:'#e6d4a6',c2:'#7c0d13',p:14,sec:'a3'},{k:'pickle',n:'מלפפון חמוץ',s:'במלח',t:'can',c:'#4c8a3a',c2:'#f3e03b',p:9,sec:'a3'},{k:'coffee',n:'נס של מדריך',s:'חזק מדי',t:'tub',c:'#2a1a12',c2:'#f1efeb',p:22,sec:'a3'},
  {k:'tp',n:'נייר טואלט',s:'שמונה גלילים',t:'box',c:'#f4f1ea',c2:'#3a7bc8',p:18,sec:'a4',big:1},{k:'soft',n:'מרכך כביסה',s:'ריח של חאקי',t:'bottle',c:'#7aa8e8',c2:'#fff',p:19,sec:'a4'},{k:'soap',n:'סבון כלים',s:'לימון',t:'bottle',c:'#f0dc32',c2:'#2e7a3c',p:8,sec:'a4'},{k:'sponge',n:'ספוגים',s:'חמישייה',t:'box',c:'#f4a62a',c2:'#2e7a3c',p:6,sec:'a4',small:1},{k:'sham',n:'שמפו',s:'אחרי מחנה',t:'bottle',c:'#c84a8c',c2:'#fff',p:17,sec:'a4'},
  {k:'cereal',n:'קורנפלקס',s:'בוקר של פנאט',t:'box',c:'#f2a71c',c2:'#c8211f',p:16,sec:'o',big:1},{k:'flour',n:'קמח',s:'קילו',t:'bag',c:'#f1efeb',c2:'#a8121b',p:6,sec:'o'},
- {k:'milk',n:'חלב שבט',s:'3% שומן',t:'carton',c:'#f4f8fb',c2:'#1d5e9c',p:7,sec:'f'},{k:'milk2',n:'חלב ההנהגה',s:'מפרה שמכירה אותך',t:'carton',c:'#fbf4d6',c2:'#a8121b',p:14,sec:'f'},{k:'eggs',n:'ביצים L',s:'12 יחידות',t:'eggs',c:'#d6c5a6',c2:'#7c5a2d',p:13,sec:'f'},{k:'eggs2',n:'ביצי חופש',s:'התרנגולת בחרה',t:'eggs',c:'#b7d29a',c2:'#2e6a2c',p:24,sec:'f'},{k:'shoko',n:'שוקו בשקית',s:'לנשוך בפינה',t:'bag',c:'#7a4422',c2:'#fff',p:4,sec:'f',small:1},{k:'hummus',n:'חומוס המחסן',s:'רגיל',t:'tub',c:'#e0c88a',c2:'#2e7a3c',p:9,sec:'f'},{k:'hummus2',n:'חומוס אסלי',s:'עם גרגירים',t:'tub',c:'#f0d9a0',c2:'#a8121b',p:16,sec:'f'},{k:'cottage',n:'קוטג׳',s:'5%',t:'tub',c:'#f4f8fb',c2:'#1d8a4a',p:6,sec:'f'},{k:'yogurt',n:'יוגורט',s:'תות',t:'tub',c:'#f4c6d6',c2:'#c8211f',p:4,sec:'f',small:1},
+ {k:'milk',n:'חלב שבט',s:'3% שומן',t:'carton',c:'#f4f8fb',c2:'#1d5e9c',p:7,sec:'f'},{k:'milk2',n:'חלב ההנהגה',s:'מפרה שמכירה אותך',t:'carton',c:'#fbf4d6',c2:'#a8121b',p:14,sec:'f'},{k:'eggs',n:'ביצים L',s:'12 יחידות',t:'eggs',c:'#d6c5a6',c2:'#7c5a2d',p:13,sec:'f'},{k:'eggs2',n:'ביצי חופש',s:'התרנגולת בחרה',t:'eggs',c:'#b7d29a',c2:'#2e6a2c',p:24,sec:'f'},{k:'shoko',n:'שוקו בשקית',s:'לנשוך בפינה',t:'bag',c:'#7a4422',c2:'#fff',p:4,sec:'f',small:1},{k:'hummus',n:'חומוס המחסן',s:'רגיל',t:'tub',c:'#e0c88a',c2:'#2e7a3c',p:9,sec:'f'},{k:'hummus2',n:'חומוס אסלי',s:'עם גרגירים',t:'tub',c:'#f0d9a0',c2:'#a8121b',p:16,sec:'f'},{k:'cottage',n:'קוטג׳',s:'5%',t:'tub',c:'#f4f8fb',c2:'#1d8a4a',p:6,sec:'f'},{k:'cheese',n:'גבינה צהובה',s:'פרוסות 28%',t:'box',c:'#f3d23b',c2:'#1d5e9c',p:12,sec:'f'},{k:'yogurt',n:'יוגורט',s:'תות',t:'tub',c:'#f4c6d6',c2:'#c8211f',p:4,sec:'f',small:1},
  {k:'pita',n:'פיתות טריות',s:'עשר',t:'bag',c:'#efd9a8',c2:'#7c4a1c',p:6,sec:'b'},{k:'pita2',n:'פיתה של פעם',s:'מהטאבון',t:'bag',c:'#d9b06a',c2:'#5a2c10',p:11,sec:'b'},{k:'bread',n:'לחם אחיד',s:'פרוס',t:'bag',c:'#e6c98e',c2:'#a8121b',p:8,sec:'b',big:1},{k:'bagel',n:'בייגל',s:'שומשום',t:'box',c:'#caa266',c2:'#2a1a12',p:10,sec:'b'}];
 const SKU=Object.fromEntries(SKUS.map(s=>[s.k,s]));
 // packaging: every label is drawn per product, gloss is painted so it costs nothing to render
 const shade=(c,f)=>{const n=parseInt(c.slice(1),16),q=v=>Math.round(clamp(f<0?v*(1+f):v+(255-v)*f,0,255));return `rgb(${q(n>>16)},${q(n>>8&255)},${q(n&255)})`};
 const lumOf=c=>{const n=parseInt(c.slice(1),16);return(n>>16)*.3+(n>>8&255)*.59+(n&255)*.11},inkOn=c=>lumOf(c)<140?'#fff':'#141414';
-const ART_OF={bamba:'puff',bamba2:'puff',chips:'wave',wafer:'stripes',cookie:'dots',gum:'stars',cola:'bubbles',cola2:'bubbles',juice:'grapes',water:'drops',soda:'bubbles',tea:'leaf',xl:'stars',pasta:'spiral',rice:'grain',tuna:'fish',oil:'drops',tahini:'swirl',pickle:'leaf',coffee:'beans',tp:'rolls',soft:'bubbles',soap:'lemon',sponge:'dots',sham:'drops',cereal:'sun',flour:'grain',milk:'splash',milk2:'splash',shoko:'swirl',hummus:'swirl',hummus2:'grain',cottage:'dots',yogurt:'grapes',pita:'sun',pita2:'sun',bread:'grain',bagel:'dots'};
+const ART_OF={bamba:'puff',bamba2:'puff',chips:'wave',wafer:'stripes',cookie:'dots',gum:'stars',cola:'bubbles',cola2:'bubbles',juice:'grapes',water:'drops',soda:'bubbles',tea:'leaf',xl:'stars',pasta:'spiral',sauce:'lemon',cheese:'dots',rice:'grain',tuna:'fish',oil:'drops',tahini:'swirl',pickle:'leaf',coffee:'beans',tp:'rolls',soft:'bubbles',soap:'lemon',sponge:'dots',sham:'drops',cereal:'sun',flour:'grain',milk:'splash',milk2:'splash',shoko:'swirl',hummus:'swirl',hummus2:'grain',cottage:'dots',yogurt:'grapes',pita:'sun',pita2:'sun',bread:'grain',bagel:'dots'};
 const WARN=new Set(['bamba','bamba2','chips','wafer','cookie','cola','cola2','juice','cereal','shoko','tea']);
 function art(g,a,x,y,R,c1,c2){const h=i=>{const v=Math.sin(i*12.9898+a.length*7.1)*43758.5;return v-Math.floor(v)};g.save();g.translate(x,y);g.fillStyle=c1;g.strokeStyle=c2;g.lineWidth=R*.09;const dot=(px,py,q,fill=c1)=>{g.fillStyle=fill;g.beginPath();g.arc(px,py,q,0,6.3);g.fill()},ell=(px,py,w,t,rot,fill=c1)=>{g.fillStyle=fill;g.beginPath();g.ellipse(px,py,w,t,rot,0,6.3);g.fill()};
  switch(a){case'bubbles':for(let i=0;i<9;i++){g.beginPath();g.arc((h(i)-.5)*R*1.7,(h(i+20)-.5)*R*1.7,R*(.1+h(i+40)*.2),0,6.3);g.fillStyle=c1;g.globalAlpha=.35;g.fill();g.globalAlpha=1;g.stroke()}break;
@@ -658,7 +673,7 @@ const arrow=new THREE.Group();{const sh=new THREE.Shape();sh.moveTo(0,.62);sh.li
 const bag=G(steer,[0,.15,.1]);{const g=pillow(.36,.42,.26);g.translate(0,-.21,0);const m=M(g,toon(0xf4f3ee),bag,{ol:OLs});const bl=new THREE.Mesh(new THREE.PlaneGeometry(.17,.14),new THREE.MeshBasicMaterial({map:logoT,transparent:true,alphaTest:.4}));bl.position.set(0,-.2,.115);bag.add(bl);[-.08,.08].forEach(s=>{const t=new THREE.TorusGeometry(.055,.008,5,12);const h=new THREE.Mesh(t,toon(0xf4f3ee));h.position.set(s,.02,0);h.rotation.y=Math.PI/2;bag.add(h)})}bag.visible=false;bag.scale.setScalar(.82);
 // ===== mission state =====
 let mode='ride';const job={state:'idle',list:[],time:0,limit:210,cart:[],bought:[],wallet:50,change:0,eggs:0,broken:0,wrong:[],n:0,ringT:0,best:0};
-const NAMES={milk:'חלב',eggs:'ביצים',pita:'פיתות',bamba:'במבוש',cola:'קולה',hummus:'חומוס',xl:'שישיית אקסל'},GROUP={xl:['xl'],milk:['milk','milk2'],eggs:['eggs','eggs2'],pita:['pita','pita2'],bamba:['bamba','bamba2'],cola:['cola','cola2'],hummus:['hummus','hummus2']};
+const NAMES={milk:'חלב',eggs:'ביצים',pita:'פיתות',bamba:'במבוש',cola:'קולה',hummus:'חומוס',xl:'שישיית אקסל',pasta:'פסטה',sauce:'רסק עגבניות',cheese:'גבינה צהובה'},GROUP={xl:['xl'],pasta:['pasta'],sauce:['sauce'],cheese:['cheese'],milk:['milk','milk2'],eggs:['eggs','eggs2'],pita:['pita','pita2'],bamba:['bamba','bamba2'],cola:['cola','cola2'],hummus:['hummus','hummus2']};
 const uiC={},ui=s=>uiC[s]||(uiC[s]=document.querySelector(s)),setText=(e,v)=>{if(e._v!==v){e._v=v;e.textContent=v}},setVis=(e,v)=>{if(e._vis!==v){e._vis=v;e.style.visibility=v}};let line=null;
 function playVoice(pitch){tone(pitch+Math.random()*50,.045,'square',.018)}
 function typeText(txt,who,done,speed=.03){const box=ui('#sub');box.style.visibility='visible';ui('#subW').textContent=who;const t=ui('#subT');t.textContent='';let i=0;line&&line.kill();const pitch=who==='השביעסט'?170:who==='המוכרת'?360:260,sp_=who==='השביעסט'?boss:who==='המוכרת'?cashier:null;if(sp_)sp_.talk=true;line=gsap.to({v:0},{v:txt.length,duration:txt.length*speed,ease:'none',onUpdate(){const n=Math.floor(this.targets()[0].v);if(n>i){i=n;t.textContent=txt.slice(0,i);if(i%2)playVoice(pitch)}},onComplete(){t.textContent=txt;if(sp_)sp_.talk=false;done&&gsap.delayedCall(1.05,done)}})}
@@ -677,7 +692,7 @@ function rideJob(dt){walkPose(boss,0,dt,true);faceTick(boss,dt);{const dx=st.x-b
  if(goalP){const dx=goalP.x-st.x,dz=goalP.z-st.z,d=Math.hypot(dx,dz);arrow.position.set(st.x,st.y+3.1+Math.sin(st.time*4)*.1,st.z);arrow.rotation.y=Math.atan2(dx,dz);goalRing.rotation.z=st.time*.6;ringM.opacity=.65+Math.sin(st.time*5)*.25;setText(ui('#goalD'),Math.round(d)+' מ׳');setText(ui('#goalT'),goalP.t);arrow.visible=d>4;
   if(d<3.2&&Math.abs(st.v)<14&&(job.state==='toStore'||job.state==='toBoss')){prompt_(job.state==='toStore'?'<b>E</b> להיכנס ל'+SNAME():(job.m&&job.m.arriveT)||'<b>E</b> לתת לשביעסט את הקניות')}else prompt_(zPrompt())}else prompt_(job.state==='ring'?'<b>E</b> לענות <b>Q</b> לא לענות':nearBoard()&&!FT.sit?'<b>E</b> ללוח החימשושים':zPrompt());if(['end','report','go','talk'].includes(job.state))prompt_('');
  bag.visible=!st.onFoot&&(job.state==='toBoss'||!!job.carry);if(bag.visible){bag.rotation.z=clamp(st.lean*1.6+Math.sin(st.time*(3+Math.abs(st.v)*.6))*(.04+Math.abs(st.v)*.012),-.8,.8);bag.rotation.x=clamp(-st.v*.012+Math.sin(st.time*5)*.05,-.5,.4)+(st.air?-.4:0)}}
-function onCrash(hit){if(job.state==='out'&&hit>=4.5&&job.m&&job.m.bump){job.m.bump();if(job.parcel||job.pack||job.load)return}if(job.carry&&hit>=5){job.heat=Math.max(0,job.heat-18);pop((job.food||'הטוסט')+'!','#FD1D1D',86);tone(420,.1,'sawtooth',.05,160);return}if(job.state!=='toBoss'||job.eggs<=0||job.broken>=job.eggs||hit<5)return;job.broken++;window.PH&&PH.ev('egg');pop(job.m&&job.m.id==='xl'?'אקסל התפוצץ!':'הביצים!','#FD1D1D',96);tone(1900,.06,'sawtooth',.06,500);tone(700,.1,'square',.05,120,.05);renderEggs()}
+function onCrash(hit){if(job.state==='out'&&hit>=4.5&&job.m&&job.m.bump){job.m.bump(hit);if(job.parcel||job.pack||job.load)return}if(job.carry&&hit>=5){job.heat=Math.max(0,job.heat-18);pop((job.food||'הטוסט')+'!','#FD1D1D',86);tone(420,.1,'sawtooth',.05,160);return}if(job.state!=='toBoss'||job.eggs<=0||job.broken>=job.eggs||hit<5)return;job.broken++;window.PH&&PH.ev('egg');pop(job.m&&job.m.id==='xl'?'אקסל התפוצץ!':'הביצים!','#FD1D1D',96);tone(1900,.06,'sawtooth',.06,500);tone(700,.1,'square',.05,120,.05);renderEggs()}
 function renderEggs(){const e=ui('#eggs');if(job.eggs<=0){e.innerHTML='';return}let h='';for(let i=0;i<job.eggs;i++)h+=`<i class="${i<job.eggs-job.broken?'':'x'}"></i>`;e.innerHTML=h}
 function wipe(done){const w=ui('#wipe');gsap.timeline().set(w,{visibility:'visible',scaleX:0,transformOrigin:'right'}).to(w,{scaleX:1,duration:.26,ease:'power3.in'}).call(()=>{done();}).set(w,{transformOrigin:'left'}).to(w,{scaleX:0,duration:.3,ease:'power3.out',delay:.08}).set(w,{visibility:'hidden'})}
 // ===== inside =====
@@ -2146,6 +2161,175 @@ const RADIO = (() => {
   };
 })();
 window.RADIO = RADIO;
+
+// ===== שני חימשושים חדשים: פסטה לשביעסט (קניות + בישול על גזייה) וספה לשבט (משא כבד ומתנדנד) =====
+// Balance numbers live in CHT and are guesses until the missions have been played: tune them here.
+const CHT = {
+  pasta: { budget: 30, heatT: 7, saltSpd: 1.15, saltZone: [.4, .6], boilAt: .85, cookT: 9, dente: [.85, 1.05], stickRate: .3, stir: .28, star3: 80, star2: 55 },
+  couch: { spring: 6, damp: 2.2, turn: .55, air: 2.4, slow: .62, slowCo: .8, coSpring: 1.7, scratch: 4.5, drop: 8.5, pickV: 5, star3Left: 20 }
+};
+
+// ---------- the stove at the tribe, next to the שביעסט ----------
+const COOK = { x: bossPos.x - 4.2, z: bossPos.z + 2.4, t: 'לגזייה בשבט' };
+const STOVE = dyn(G(scene, [COOK.x - 1.1, 0, COOK.z]));
+{
+  M(box(.9, .5, .6), toon(0x8a5a30), STOVE, { pos: [0, .25, 0], ol: OLs });                  // a crate as the table
+  M(new THREE.CylinderGeometry(.11, .11, .26, 12), toon(0x2e6ca8), STOVE, { pos: [0, .63, 0], ol: OLs }); // gas canister
+  M(new THREE.CylinderGeometry(.16, .12, .05, 12), metal, STOVE, { pos: [0, .79, 0] });
+  const pot = G(STOVE, [0, .82, 0]); STOVE.userData.pot = pot;
+  M(new THREE.CylinderGeometry(.19, .17, .24, 16, 1, true), metal, pot, { pos: [0, .12, 0], ol: OLs });
+  M(new THREE.CylinderGeometry(.17, .17, .01, 16), toon(0x7cc4ee), pot, { pos: [0, .2, 0] });
+  M(box(.12, .02, .03), rubber, pot, { pos: [.25, .2, 0] });
+  const fl = M(new THREE.ConeGeometry(.1, .14, 8), new THREE.MeshBasicMaterial({ color: 0x4aa8ff, transparent: true, opacity: .85 }), STOVE, { pos: [0, .84, 0], cast: false }); fl.visible = false; STOVE.userData.flame = fl;
+  STOVE.visible = false;
+}
+
+// ---------- a couch, three copies: on the street, on the bike, at the tribe after delivery ----------
+function mkCouch(p, sc = 1) {
+  const g = G(p), fab = toon(0xb0703a), cu = toon(0xd4964f), lg = toon(0x3a2a20);
+  M(box(1.5, .3, .7), fab, g, { pos: [0, .3, 0], ol: OLs });
+  M(box(1.5, .5, .18), fab, g, { pos: [0, .62, -.27], ol: OLs });
+  [-1, 1].forEach(s => { M(box(.16, .38, .7), fab, g, { pos: [s * .7, .5, 0], ol: OLs }); M(box(.56, .12, .48), cu, g, { pos: [s * .31, .5, .07], ol: OLs }) });
+  [[-.66, -.27], [.66, -.27], [-.66, .27], [.66, .27]].forEach(([x, z]) => M(box(.08, .15, .08), lg, g, { pos: [x, .08, z] }));
+  M(box(.3, .3, .06), toon(0x2e7a3c), g, { pos: [.42, .72, -.15], rot: [-.25, 0, .2], ol: OLs });  // a lost cushion
+  g.scale.setScalar(sc); return g
+}
+const freeSign = (() => { const t = tex(256, 128, (g, W, H) => { g.fillStyle = '#c9a26a'; g.fillRect(0, 0, W, H); g.direction = 'rtl'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#111'; g.font = '700 84px Karantina'; g.fillText('חינם!', W / 2, H / 2 + 4) }); return lit(0xffffff, { map: t }) })();
+const COUCH_SPOTS = [{ x: -52.6, z: 96, ry: -Math.PI / 2, t: 'לספה ליד דהרי' }, { x: 7.6, z: -100, ry: -Math.PI / 2, t: 'לספה בצפון' }, { x: 100, z: 52.6, ry: 0, t: 'לספה ברחוב' }];
+const COUCH_DST = { x: bossPos.x + 4, z: bossPos.z + 2.6, t: 'להביא לשבט' };
+const streetCouch = dyn(G(scene)); mkCouch(streetCouch); M(new THREE.PlaneGeometry(.5, .25), freeSign, streetCouch, { pos: [-.32, .72, .3], rot: [-.3, 0, 0], cast: false }); streetCouch.visible = false;
+const homeCouch = dyn(mkCouch(scene)); homeCouch.position.set(COUCH_DST.x, groundH(COUCH_DST.x, COUCH_DST.z), COUCH_DST.z); homeCouch.rotation.y = Math.atan2(bossPos.x - COUCH_DST.x, bossPos.z - COUCH_DST.z); homeCouch.visible = (save.best.couch || 0) > 0;
+LOADS.couch = (() => { const g = G(loadG, [0, .08, .05]); mkCouch(g, .75).rotation.y = Math.PI; g.visible = false; return g })();  // cushions face the camera so it reads as a couch
+
+// ---------- the pasta mini-game: a pot on a camp stove, drawn on its own small canvas ----------
+document.body.insertAdjacentHTML('beforeend', '<div id="chef"><h3>פסטה על גזייה</h3><canvas id="chefC" width="520" height="280"></canvas><div id="chefT"></div><div id="chefBar"><i id="chefZ"></i><b id="chefM"></b><u id="chefL"></u></div><div id="chefK"><span>דביק</span><i><b id="chefKm"></b></i></div><div id="chefBtns"><button id="chefS" type="button">לערבב</button><button id="chefA" type="button">פעולה</button></div></div>');
+const CK = { on: false, step: '', heat: 0, done: 0, stick: 0, sticks: 0, salt: 0, saltOk: false, saltMiss: 0, cold: false, ign: 0, sw: 0, lastStir: 0, t: 0, sauce: false, cheese: false, has: {}, pieces: [] };
+const DLBL = d => d < .7 ? 'קשה' : d < CHT.pasta.dente[0] ? 'כמעט' : d <= CHT.pasta.dente[1] ? 'אל דנטה' : d < 1.25 ? 'רכה' : 'דייסה';
+function ckText() {
+  const k = window.__touch ? '' : ' (E)', st_ = CK.step, h = CK.has, P = CHT.pasta;
+  const T = { light: `להדליק את הגזייה${k} · ${CK.ign} / 3`, salt: `מלח למים${k}: כשהמלחייה מעל הסיר`, boil: CK.heat >= P.boilAt ? `רותח! להכניס פסטה${k}` : 'מחכים שירתח...', cook: `לערבב${window.__touch ? '' : ' (A D)'} · לסנן באל דנטה${k}`, sauce: h.sauce ? `לשפוך רוטב${k}` : `אין רוטב. להמשיך${k}`, cheese: h.cheese ? `לפזר גבינה${k}` : `אין גבינה. להגיש${k}`, serve: 'מגישים...' }[st_] || '';
+  ui('#chefT').textContent = T; ui('#chefS').style.visibility = st_ === 'cook' ? 'visible' : 'hidden';
+  const bar = ui('#chefBar'), z = ui('#chefZ'), lb = ui('#chefL');
+  bar.style.visibility = ['salt', 'boil', 'cook'].includes(st_) ? 'visible' : 'hidden'; ui('#chefK').style.visibility = st_ === 'cook' ? 'visible' : 'hidden';
+  if (st_ === 'salt') { z.style.cssText = `right:${P.saltZone[0] * 100}%;width:${(P.saltZone[1] - P.saltZone[0]) * 100}%`; lb.textContent = 'מעל הסיר' }
+  if (st_ === 'boil') { z.style.cssText = `right:${P.boilAt * 100}%;width:${(1 - P.boilAt) * 100}%`; lb.textContent = 'רותח' }
+  if (st_ === 'cook') { const s = 1 / 1.4; z.style.cssText = `right:${P.dente[0] * s * 100}%;width:${(P.dente[1] - P.dente[0]) * s * 100}%`; lb.textContent = DLBL(CK.done) }
+}
+function ckBar() { const P = CHT.pasta; let v = 0; if (CK.step === 'salt') v = (Math.sin(CK.sw) + 1) / 2; else if (CK.step === 'boil') v = CK.heat; else if (CK.step === 'cook') { v = CK.done / 1.4; ui('#chefL').textContent = DLBL(CK.done); ui('#chefKm').style.width = Math.round(CK.stick * 100) + '%'; ui('#chefK').className = CK.stick > .65 ? 'hot' : '' } ui('#chefM').style.right = clamp(v, 0, 1) * 100 + '%' }
+function ckDraw() {
+  const c = ui('#chefC'), g = c.getContext('2d'), W = c.width, H = c.height, t = CK.t, P = CHT.pasta;
+  g.clearRect(0, 0, W, H); g.fillStyle = '#f1efeb'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#c9c4ba'; g.fillRect(0, H - 46, W, 46);                                      // the crate
+  g.fillStyle = '#8a5a30'; g.fillRect(150, H - 46, 220, 46); g.strokeStyle = '#111'; g.lineWidth = 4; g.strokeRect(150, H - 46, 220, 46);
+  g.fillStyle = '#2e6ca8'; g.fillRect(232, H - 96, 56, 50); g.strokeRect(232, H - 96, 56, 50);  // gas canister
+  g.fillStyle = '#555'; g.fillRect(212, H - 104, 96, 10);
+  if (CK.ign >= 3 && CK.step !== 'serve') { for (let i = 0; i < 7; i++) { const f = 10 + Math.sin(t * 22 + i * 2) * 4; g.fillStyle = i % 2 ? '#4aa8ff' : '#9fd6ff'; g.beginPath(); g.moveTo(216 + i * 13, H - 104); g.lineTo(222 + i * 13, H - 104 - f); g.lineTo(228 + i * 13, H - 104); g.fill() } }
+  else if (CK.spark > 0) { g.fillStyle = '#F3E03B'; for (let i = 0; i < 6; i++) g.fillRect(250 + Math.cos(i) * 14 * CK.spark, H - 112 - Math.sin(i * 2) * 10 * CK.spark, 4, 4) }
+  const px = 160, pw = 200, py = H - 200, ph = 92;                                              // the pot
+  const drained = ['sauce', 'cheese', 'serve'].includes(CK.step);
+  if (!drained) { g.fillStyle = CK.heat > .3 ? '#8fc9ea' : '#7cc4ee'; g.fillRect(px + 6, py + 18, pw - 12, ph - 22) }
+  // pasta pieces: pale and stiff when raw, round and swollen when overdone
+  const col = drained && CK.sauce ? '#d23a24' : CK.done > 1.25 ? '#f2e3b0' : '#e9c25a';
+  CK.pieces.forEach((q, i) => { const bob = CK.heat >= P.boilAt ? Math.sin(t * 6 + i) * 6 : 0, x = px + 20 + q.x * (pw - 40), y = drained ? py + ph - 22 - q.y * 18 : py + 34 + q.y * (ph - 50) + bob; g.save(); g.translate(x, y); g.rotate(q.r + (CK.step === 'cook' ? Math.sin(t * 3 + i) * .4 : 0)); const sw = 1 + Math.max(0, CK.done - 1) * .9; g.fillStyle = col; g.strokeStyle = '#7a4a10'; g.lineWidth = 2; g.beginPath(); g.ellipse(0, 0, 11 * sw, 4.5 * sw, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(-6 * sw, -3); g.lineTo(-2 * sw, 3); g.moveTo(1 * sw, -3); g.lineTo(5 * sw, 3); g.stroke(); g.restore() });
+  if (drained && CK.cheese) { g.fillStyle = '#F3E03B'; for (let i = 0; i < 26; i++) g.fillRect(px + 24 + (i * 37 % (pw - 48)), py + ph - 40 - (i * 13 % 16), 6, 3) }
+  if (!drained && CK.heat > .25) { const n = Math.round(CK.heat * 14); for (let i = 0; i < n; i++) { const u = (t * (1 + CK.heat * 2) + i * .37) % 1; g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(px + 20 + (i * 53 % (pw - 40)), py + ph - 8 - u * (ph - 28), 3 + CK.heat * 4, 0, 7); g.stroke() } }
+  if (CK.heat > .5 && !drained) { g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 5; for (let i = 0; i < 3; i++) { const u = (t * .6 + i / 3) % 1; g.globalAlpha = 1 - u; g.beginPath(); g.moveTo(px + 50 + i * 50, py - u * 70); g.quadraticCurveTo(px + 70 + i * 50, py - 20 - u * 70, px + 50 + i * 50, py - 40 - u * 70); g.stroke() } g.globalAlpha = 1 }
+  g.fillStyle = '#9aa3a8'; g.strokeStyle = '#111'; g.lineWidth = 5; g.beginPath(); g.moveTo(px, py); g.lineTo(px + 8, py + ph); g.lineTo(px + pw - 8, py + ph); g.lineTo(px + pw, py); g.stroke();
+  g.fillRect(px - 26, py + 10, 26, 10); g.strokeRect(px - 26, py + 10, 26, 10); g.fillRect(px + pw, py + 10, 26, 10); g.strokeRect(px + pw, py + 10, 26, 10);
+  if (CK.stick > .65 && CK.step === 'cook') { g.fillStyle = 'rgba(122,74,16,.55)'; g.fillRect(px + 10, py + ph - 14, pw - 20, 10) }
+  if (CK.step === 'salt') { const sx = 40 + (Math.sin(CK.sw) + 1) / 2 * (W - 80); g.save(); g.translate(W - sx, 46); g.rotate(.5); g.fillStyle = '#fff'; g.strokeStyle = '#111'; g.lineWidth = 4; g.fillRect(-16, -26, 32, 46); g.strokeRect(-16, -26, 32, 46); g.fillStyle = '#c8151c'; g.fillRect(-16, -34, 32, 10); g.strokeRect(-16, -34, 32, 10); g.restore() }
+  if (CK.step === 'cook') { const a = Math.sin(t * 9) * (performance.now() - CK.lastStir < 400 ? 40 : 4); g.strokeStyle = '#8a5a30'; g.lineWidth = 9; g.beginPath(); g.moveTo(W / 2 + a, py + 40); g.lineTo(W / 2 + a * 1.6 + 60, py - 70); g.stroke() }
+  g.direction = 'rtl'; g.textAlign = 'right'; g.fillStyle = '#111'; g.font = '700 30px Karantina';
+  g.fillText(drained ? 'מסננת: מוכן' : CK.heat >= P.boilAt ? 'רותח' : CK.ign >= 3 ? 'מתחמם' : 'קר', W - 18, 36);
+  if (CK.saltOk) { g.fillStyle = '#2e9c5a'; g.fillText('יש מלח', W - 18, 68) }
+}
+function ckBegin() {
+  const L = job.list, got = k => !!(L.find(i => i.k === k) || {}).got;
+  Object.assign(CK, { on: true, step: 'light', heat: 0, done: 0, stick: 0, sticks: 0, saltOk: false, saltMiss: 0, cold: false, ign: 0, sw: 0, t: 0, spark: 0, sauce: false, cheese: false, has: { pasta: got('pasta'), sauce: got('sauce'), cheese: got('cheese') }, pieces: Array.from({ length: 18 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 6 })) });
+  job.state = 'out'; clearGoal(); prompt_(''); freeMouse(); Object.keys(keys).forEach(k => keys[k] = false);
+  Object.assign(st, { x: COOK.x + .6, z: COOK.z, h: -Math.PI / 2, v: 0, steer: 0 }); st.y = groundH(st.x, st.z); st._py = st.y;
+  STOVE.visible = true; ui('#chef').style.visibility = 'visible'; gsap.fromTo('#chef', { scale: .6, opacity: 0 }, { scale: 1, opacity: 1, duration: .3, ease: 'back.out(2)' });
+  setNote('פסטה לשביעסט', [['לקנות', true], ['להגיע לגזייה', true], ['לבשל', false]], 'הטיימר ממשיך לרוץ'); ckText()
+}
+function ckAct() {
+  if (!CK.on) return; const P = CHT.pasta;
+  if (CK.step === 'light') { CK.ign++; CK.spark = 1; tone(2400, .03, 'square', .03); if (CK.ign >= 3) { CK.step = 'salt'; STOVE.userData.flame.visible = true; noise_(.25); tone(180, .3, 'sine', .05, 90) } }
+  else if (CK.step === 'salt') { const v = (Math.sin(CK.sw) + 1) / 2; if (v >= P.saltZone[0] && v <= P.saltZone[1]) { CK.saltOk = true; CK.step = 'boil'; SFX.star(); pop('מלח!', '#F3E03B', 60) } else { CK.saltMiss++; tone(220, .12, 'square', .04); if (CK.saltMiss >= 3) { CK.step = 'boil'; pop('המלח נגמר על הגזייה', '#FD1D1D', 50) } else pop('על הגזייה, לא בסיר', '#FD1D1D', 50) } }
+  else if (CK.step === 'boil') { if (!CK.has.pasta) return; CK.cold = CK.heat < P.boilAt; CK.step = 'cook'; CK.lastStir = performance.now(); noise_(.15); tone(300, .1, 'sine', .05); pop(CK.cold ? 'עוד לא רתח...' : 'פסטה בפנים!', CK.cold ? '#FD1D1D' : '#F3E03B', 56) }
+  else if (CK.step === 'cook') { CK.step = 'sauce'; noise_(.3); tone(500, .2, 'sine', .04, 200); pop(DLBL(CK.done), CK.done >= P.dente[0] && CK.done <= P.dente[1] ? '#F3E03B' : '#FD1D1D', 64) }
+  else if (CK.step === 'sauce') { CK.sauce = CK.has.sauce; CK.step = 'cheese'; if (CK.sauce) tone(260, .15, 'sine', .05) }
+  else if (CK.step === 'cheese') { CK.cheese = CK.has.cheese; CK.step = 'serve'; if (CK.cheese) tone(1400, .08, 'triangle', .04); gsap.delayedCall(.7, ckServe) }
+  ckText()
+}
+function ckStir(dir) { if (!CK.on || CK.step !== 'cook' || dir === CK.lastDir) return; CK.lastDir = dir; CK.lastStir = performance.now(); CK.stick = Math.max(0, CK.stick - CHT.pasta.stir); tone(dir > 0 ? 520 : 460, .04, 'triangle', .02) }
+ui('#chefA').onclick = () => ckAct(); ui('#chefS').onclick = () => ckStir(CK.lastDir === 1 ? -1 : 1);
+function ckTick(dt) {
+  if (!CK.on) return; const P = CHT.pasta; CK.t += dt; CK.spark = Math.max(0, CK.spark - dt * 3); st.v = 0;
+  if (CK.ign >= 3 && CK.step !== 'serve') CK.heat = Math.min(1, CK.heat + dt / P.heatT);
+  if (CK.step === 'salt') CK.sw += dt * P.saltSpd * Math.PI;
+  if (CK.step === 'boil' && CK.heat >= P.boilAt && !CK._said) { CK._said = 1; tone(660, .1, 'triangle', .05); ckText() }
+  if (CK.step === 'cook') { CK.done += dt / P.cookT * (CK.heat >= P.boilAt ? 1 : .5); CK.stick += dt * P.stickRate; if (CK.stick >= 1) { CK.sticks++; CK.stick = .5; pop('נדבק לסיר!', '#FD1D1D', 56); tone(140, .2, 'sawtooth', .05) } if (CK.done > 1.6) ckAct() }
+  ckBar(); ckDraw()
+}
+function ckServe() {
+  const P = CHT.pasta, d = CK.done, dente = d >= P.dente[0] && d <= P.dente[1], lbl = DLBL(d), left = job.limit - job.time;
+  let q = 100; if (!dente) q -= (lbl === 'כמעט' || lbl === 'רכה') ? 25 : 55; if (!CK.saltOk) q -= 15; if (CK.cold) q -= 15; q -= Math.min(30, CK.sticks * 10); if (!CK.sauce) q -= 25; if (!CK.cheese) q -= 15;
+  let stars = q >= P.star3 ? 3 : q >= P.star2 ? 2 : 1; if (left <= 0 && stars > 1) stars--;
+  ckClose(); boss.mood = stars >= 2 ? 'smile' : 'yell';
+  const line = stars === 3 ? 'אל דנטה! חמשוש, מה אתה עושה על אופניים? תפתח מסעדה.' : !CK.sauce ? 'פסטה לבנה? זה אוכל של חולים. אבל אכלתי הכול.' : lbl === 'דייסה' ? 'זה לא פסטה, זה דייסה עם רוטב. אבל אני רעב, אז תודה.' : lbl === 'קשה' ? 'קראנצ׳י. לא ביקשתי, אבל זה משהו חדש.' : !CK.saltOk ? 'חסר מלח. כמו פעולה בלי שירים. אבל טעים.' : 'לא רע בכלל. כמעט כמו של סבתא שלי. כמעט.';
+  endOut(stars, [['זמן', fmtT(job.time) + (left <= 0 ? ' (מאוחר)' : '')], ['הפסטה', lbl], ['מלח', CK.saltOk ? 'יש' : 'אין'], ['רוטב וגבינה', (CK.sauce ? 'רוטב' : 'בלי רוטב') + ' · ' + (CK.cheese ? 'גבינה' : 'בלי גבינה')], ['עודף', '₪' + job.wallet]], line)
+}
+function ckClose() { CK.on = false; ui('#chef').style.visibility = 'hidden'; ui('#chefBar').style.visibility = 'hidden'; ui('#chefK').style.visibility = 'hidden'; ui('#chefS').style.visibility = 'hidden' }
+
+const missPasta = { id: 'pasta', n: 'פסטה לשביעסט', d: 'לקנות, לבשל על גזייה, לא דייסה', limit: 190, pay: [0, 20, 35, 50],
+  dest: COOK, arriveT: '<b>E</b> להדליק את הגזייה',
+  say() { shopSet(['pasta', 'sauce', 'cheese'], CHT.pasta.budget); const at = isNight() ? 'בילו' : 'ביודה'; return ['חמשוש, הייתה פעולה על אוכל בריא, ועכשיו אני מת מרעב.', `תקנה ${at} פסטה, רסק עגבניות וגבינה צהובה, ותבשל לי בשבט על הגזייה.`, 'ורק לא דייסה כמו במחנה. החניכים עדיין קוראים לזה "הדבק".'] },
+  start() { STOVE.visible = true; shopStart() },
+  afterShop() { setNote('פסטה לשביעסט', [['לקנות ב' + SNAME(), true], ['לרכוב לגזייה בשבט', false], ['לבשל', false]], `עודף בכיס ₪${job.wallet}`) },
+  arrive() { if (!(job.list.find(i => i.k === 'pasta') || {}).got) { job.state = 'out'; return endOut(0, [['זמן', fmtT(job.time)], ['פסטה', 'לא נקנתה']], 'הבאת דברים, ואין פסטה? מה אני אבשל, את הקבלה?') } ckBegin() },
+  tick(dt) { if (CK.on) { ckTick(dt); if (job.time > job.limit + 60) { ckClose(); endOut(0, [['זמן', 'נגמר']], 'נרדמתי ליד הגזייה. הפסטה כבר מאובנת.') } } },
+  clean() { ckClose(); STOVE.visible = false; STOVE.userData.flame.visible = false } };
+Object.assign(missPasta, shopShare);
+
+// ---------- ספה לשבט ----------
+function chNote() { const C = CHT.couch, s = job.chP, w = Math.round((1 - Math.min(1, Math.abs(job.chT || 0))) * 100);
+  setNote('ספה לשבט', [[s === 'escort' ? `ללוות את ${job.chEscN}` : 'לרכוב לספה', s !== 'go'], [s === 'fallen' ? 'הספה נפלה! לעצור לידה' : 'להעמיס: לעצור ליד הספה', s === 'carry' || s === 'escort'], ['להביא לשבט', false]],
+    s === 'carry' ? `יציבות ${w}% · שריטות ${job.chS}${job.chCo ? ' · שניים סוחבים' : ''}` : `נפילות ${job.chF} · שריטות ${job.chS}`); ui('#listB').className = s === 'carry' && w < 35 ? 'over' : '' }
+function chPlace(x, z, ry) { streetCouch.position.set(x, groundH(x, z), z); streetCouch.rotation.set(0, ry, 0); streetCouch.visible = true }
+function chDrop(why) { const C = job.chC; job.chP = 'fallen'; job.chF++; job.chT = 0; job.chW = 0; loadOff(); const sx = st.x + Math.cos(st.h) * 1.4, sz = st.z - Math.sin(st.h) * 1.4; job.chAt = { x: sx, z: sz, t: 'לספה שנפלה' }; chPlace(sx, sz, st.h + .6); streetCouch.rotation.z = .25;
+  dust(sx, .4, sz, 22, 2.4); st.shake = .22; pop(why || 'הספה נפלה!', '#FD1D1D', 84); tone(110, .3, 'sawtooth', .07, 60); noise_(.3); setGoal(sx, sz, 'לספה שנפלה'); chNote() }
+function chHelp() { const n = window.__net; if (!job.co || !n || !n.peers) return null; for (const p of n.peers.values()) if (p.ts === job.co.seed && p.snap && Math.hypot(p.snap.x - st.x, p.snap.z - st.z) < 5) return p; return null }
+const missCouch = { id: 'couch', team: 1, n: 'ספה לשבט', d: 'לסחוב ספה מהרחוב, בלי שתיפול', limit: 150, pay: [0, 20, 35, 50],
+  say: () => ['חמשוש! מישהו הוציא ספה לרחוב. ספה אמיתית, עם כריות!', 'תביא אותה לשבט לפני ששבט אחר יגלה אותה. היא כבדה, אז לאט בפניות.', 'ואם יש לך חבר, קח אותו. ספה סוחבים בשניים, ככה זה בשבט.'],
+  start() { const sp = COUCH_SPOTS[Math.random() * COUCH_SPOTS.length | 0]; Object.assign(job, { state: 'out', chP: 'go', chC: sp, chAt: sp, chT: 0, chW: 0, chF: 0, chS: 0, chN: 0, chCo: false, chAir: 0, chWarn: 0 }); chPlace(sp.x, sp.z, sp.ry); streetCouch.rotation.z = 0; showHud(); chNote(); setGoal(sp.x, sp.z, sp.t) },
+  slowF() { return job.chP === 'carry' ? (job.chCo ? CHT.couch.slowCo : CHT.couch.slow) : 1 },
+  bump(hit) { if (job.chP !== 'carry') return; const C = CHT.couch; if ((hit || 0) >= C.drop) return chDrop('הספה עפה!'); job.chS++; job.chW += (Math.random() < .5 ? -1 : 1) * 2.2; pop('שריטה!', '#FD1D1D', 66); noise_(.18); tone(240, .15, 'sawtooth', .05, 120); chNote() },
+  tick(dt) { const C = CHT.couch, left = job.limit - job.time;
+    if (left <= 0) return endOut(0, [['זמן', 'נגמר'], ['נפילות', String(job.chF)]], 'עד שהגעת, השבט של השכונה ממול כבר יושב עליה. הם שולחים תודה.');
+    if (job.chP === 'escort') { const n = window.__net, p = n && n.peers && [...n.peers.values()].find(q => q.id === job.chEsc); if (p && p.snap && (job.chN -= dt) < 0) { job.chN = .5; setGoal(p.snap.x, p.snap.z, 'ללוות את ' + job.chEscN) } return }
+    if (job.chP === 'go' || job.chP === 'fallen') { const a = job.chAt; if (Math.hypot(a.x - st.x, a.z - st.z) < 3.6 && st.y < 2 && !st.onFoot) { if (Math.abs(st.v) > C.pickV) { if ((job.chN -= dt) < 0) { job.chN = 1.2; pop('לעצור כדי להעמיס', '#fff', 52) } return }
+        job.chP = 'carry'; job.load = 'couch'; job.chT = 0; job.chW = 0; streetCouch.visible = false; tone(160, .2, 'sine', .08); noise_(.12); pop(job.chF ? 'שוב על האופניים' : 'הספה עלתה!', '#F3E03B', 70); setGoal(COUCH_DST.x, COUCH_DST.z, COUCH_DST.t); chNote() } return }
+    // carrying: a heavy pendulum. Turns at speed push it over, zigzags rock it, landings kick it, a friend nearby steadies it.
+    if (st.onFoot) { job.chP = 'fallen'; loadOff(); job.chAt = { x: st.x + 1.2, z: st.z }; chPlace(st.x + 1.2, st.z, st.h); setGoal(job.chAt.x, job.chAt.z, 'לספה'); pop('הנחת את הספה', '#fff', 52); return chNote() }
+    const helper_ = chHelp(); if (!!helper_ !== job.chCo) { job.chCo = !!helper_; if (helper_) pop(helper_.n + ' מחזיק את הצד השני', '#F3E03B', 50) }
+    const k = C.spring * (job.chCo ? C.coSpring : 1), dmp = C.damp * (job.chCo ? 1.5 : 1);
+    if (st.air) job.chAir += dt; else { if (job.chAir > .25) job.chW += (Math.random() < .5 ? -1 : 1) * C.air * Math.min(2, job.chAir * 2); job.chAir = 0 }
+    job.chW += (-job.chT * k - job.chW * dmp - st.steer * Math.abs(st.v) * C.turn * (job.chCo ? .6 : 1)) * dt; job.chT += job.chW * dt;
+    LOADS.couch.rotation.z = job.chT * .55; LOADS.couch.position.x = job.chT * .14;
+    if (Math.abs(job.chT) >= 1) return chDrop();
+    if (Math.abs(job.chT) > .7 && (job.chWarn -= dt) < 0) { job.chWarn = 1.6; pop('לאט! היא מתנדנדת', '#FD1D1D', 54); tone(330, .08, 'square', .03) }
+    if ((job.chN -= dt) < 0) { job.chN = .25; chNote() }
+    if (at(COUCH_DST, 5)) { job.chP = 'done'; loadOff(); homeCouch.visible = true; homeCouch.scale.setScalar(.2); gsap.to(homeCouch.scale, { x: 1, y: 1, z: 1, duration: .4, ease: 'back.out(2)' }); st.v = 0; dust(COUCH_DST.x, .3, COUCH_DST.z, 20, 2);
+      const s = !job.chF && job.chS <= 2 && left > C.star3Left ? 3 : job.chF <= 1 && job.chS <= 5 ? 2 : 1;
+      endOut(s, [['זמן', fmtT(job.time)], ['נפילות', String(job.chF)], ['שריטות', String(job.chS)]].concat(job.co ? [['סחבו', job.chCo ? 'בשניים' : 'לבד']] : []),
+        s === 3 ? 'ספה בשבט! מעכשיו יש לנו סלון. אני אשמור עליה. בישיבה.' : s === 2 ? 'יש לה כמה שריטות, אבל ספה עם סיפור זה הכי שבט.' : 'היא נראית כאילו עברה מחנה. מתאים לנו בדיוק.') } },
+  clean() { loadOff(); streetCouch.visible = false; job.chP = null; job.chCo = false; LOADS.couch.rotation.z = 0; LOADS.couch.position.x = 0; homeCouch.visible = (save.best.couch || 0) > 0 || homeCouch.visible },
+  shOut: () => ({ h: job.chP === 'carry' ? 1 : 0, f: job.chF | 0, s: job.chS | 0 }),
+  shIn(x, p) { if (x.h && job.chP === 'go') { job.chP = 'escort'; job.chEsc = p.id; job.chEscN = p.n; streetCouch.visible = false; pop(p.n + ' לקח את הספה. תעזור לו לסחוב', '#F3E03B', 46); chNote() } } };
+MIS.push(missPasta, missCouch);
+// keys while cooking: E / Space acts, A D (or the arrows) stir, everything else waits
+const CHEF = { key(e, v) { if (!CK.on) return false; const c = e.code; if (c === 'Tab' || c === 'KeyM') return false; e.preventDefault(); if (v && !e.repeat) { if (c === 'KeyE' || c === 'Space' || c === 'Enter') ckAct(); else if (c === 'KeyA' || c === 'ArrowLeft') ckStir(-1); else if (c === 'KeyD' || c === 'ArrowRight') ckStir(1) } keys[c] = false; return true }, CK, CHT, COOK, COUCH_SPOTS, COUCH_DST };
+window.CHEF = CHEF;
 
 window.__g={LKR,giveClothes,dqPay,showResult,save,job,MIS,PH,ALMA,ANT,HS,STOCK,take,toCheckout,storeSkin,SKIN,shopS:shop,camera,camO:cam,camKv:()=>camK,updateCam,isNight,hourNow,pressE,DK:DHK,DHP,dhE,enterDahari,leaveDahari,mode:()=>mode,TR:()=>TR,goal:()=>goalP,HOT,remount,DOORP,POST,FIELD,ring,fmt:fmtT,flyTg:()=>job.tg,R,scam,film:{T:0,seats:SEATS,logo:LOGO_SRC,start(){gsap.ticker.remove(gsap.updateRoot);gsap.ticker.lagSmoothing(0);this.T=gsap.ticker.time+1;job.next=1e9},keys(k){Object.keys(keys).forEach(q=>keys[q]=false);Object.assign(keys,k||{})},adv(dt){this.T+=dt;gsap.updateRoot(this.T);if(mode==='ride'){const n=Math.max(1,Math.min(8,Math.ceil(dt/FIX)));for(let i=0;i<n;i++)update(dt/n);pose(dt);worldTick(dt)}else if(mode==='dahari')dhTick(dt);else storeTick(dt)},draw(){sun.shadow.needsUpdate=true;drawFrame()},cam(px,py,pz,tx,ty,tz,fov,roll=0){cam.x=px;cam.y=py;cam.z=pz;cam.tx=tx;cam.ty=ty;cam.tz=tz;st.fov=fov;st.shake=0;const lean0=st.lean;st.lean=0;applyCam();st.lean=lean0;if(roll)camera.rotation.z+=roll},seat(i){FT.busy=0;sitDown(SEATS[i])},store(){mode='store';job.state='inStore';job.list=[{k:'eggs',n:'ביצים',got:null}];job.cart=[];job.wrong=[];setMap()},gdb(){gdbGame(1,()=>{})},wear:applyWear,noDust(){pts.visible=false},bossStage,result(s){showResult(s,[['זמן','1:12'],['ביצים שלמות','3 / 3']])}},HOOPS,ballDown,ballUp,RIV,FX,GD,burgerKey,nextMission,dq,DQT,dayKey,setDayKey(k){dqNow=k;dqCheckDay()},renderDaily,SHIRTS,SOC,BB,KEEP,FT2:()=>FT,TR:()=>TR,spawnTrash,fKey,footFree,walls,solids,TB,HL,PT,BK2,BZ,WC,bossPos,hotNow,SD,decline,giveClothes,SHIRTS,SCARVES,arrowDot(){arrow.updateMatrixWorld(true);const a=new THREE.Vector3(0,0,1).applyQuaternion(arrow.children[0].getWorldQuaternion(new THREE.Quaternion())),d=new THREE.Vector3(goalP.x-st.x,0,goalP.z-st.z).normalize();return +a.dot(d).toFixed(2)},FT,BK,SEATS,zE,parkBike,zPrompt,CREW,nearBoard,drawBoard,setDay(t){dayOff=t-st.time;dayTick(true)},WK,fireConfetti,worldTick,MIS,save,DOG,RIV,ROUTE,toggleMenu,menuOpen:()=>menuOpen,play(n,set){Object.keys(keys).forEach(k=>keys[k]=false);Object.assign(keys,set||{});for(let i=0;i<n;i++){update(FIX);if(i%4===0)rideJob(FIX*4)}pose(FIX*n);worldTick(FIX*n);for(let i=0;i<20;i++)updateCam(1/60);drawMap();drawGoal();sun.shadow.needsUpdate=true;drawFrame()},job,K,STOCK,SKU,mode:()=>mode,answer,ring,enterStore,take,toCheckout,pressE,storeStep(n,set){Object.keys(keys).forEach(k=>keys[k]=false);Object.assign(keys,set||{});for(let i=0;i<n;i++)storeTick(1/60);storeCam(1);R.render(shop,scam)},shotShop(x,z,h){K.x=x;K.z=z;K.h=h;K.v=0;storeTick(.016);storeCam(1);R.render(shop,scam)},renderShop(){R.render(shop,scam)},rideJob,st,keys,walls,ramps,starG,begin,render(){drawFrame()},step(n,set){Object.keys(keys).forEach(k=>keys[k]=false);Object.assign(keys,set||{});for(let i=0;i<n;i++){update(FIX)}pose(FIX*n);worldTick(FIX*n);for(let i=0;i<30;i++)updateCam(1/60);drawMap();sun.shadow.needsUpdate=true;drawFrame();return{x:+st.x.toFixed(2),z:+st.z.toFixed(2),y:+st.y.toFixed(2),v:+st.v.toFixed(2),h:+st.h.toFixed(2),air:st.air,got:st.got,airT:+st.airT.toFixed(2)}},tp(x,z,h,v=0){Object.assign(st,{steer:0,lean:0,x,z,h,v,y:groundH(x,z),vy:0,air:false,_rise:0,_py:groundH(x,z),shake:0});for(let i=0;i<60;i++)updateCam(1/60)},info:()=>R.info.render};
 if(TEST){updateCam(.016);R.render(scene,camera);window.__ready=true}else{requestAnimationFrame(frame);window.__ready=true}
