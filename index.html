@@ -243,6 +243,15 @@ html:not(.go) #rd{display:none}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
+<script>
+/* חמשוש is desktop only: on a phone or tablet (touch, no mouse) stop loading and show a notice */
+if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches){
+  try{window.stop()}catch(e){}
+  document.title='חמשוש · רק במחשב';
+  document.body.innerHTML='<div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;background:#000;color:#fff;text-align:center;direction:rtl;font-family:Karantina,Arial,sans-serif"><div style="width:100%;max-width:420px;height:14px;background:repeating-linear-gradient(90deg,#FD1D1D 0 40px,#000 40px 52px)"></div><h1 style="margin:0;font-size:64px;line-height:.9;color:#FD1D1D">חמשוש</h1><p style="margin:0;font-size:34px;line-height:1.1">המשחק עובד רק במחשב</p><p style="margin:0;font-size:22px;color:#bbb;font-family:Arial,sans-serif;max-width:380px">פתחו את הקישור במחשב עם מקלדת ועכבר.</p><a href="https://asseoy.github.io/NAC-TRIBE/" style="margin-top:6px;padding:12px 22px;background:#FD1D1D;color:#fff;text-decoration:none;font-size:28px;border:4px solid #fff">חזרה לאתר השבט</a></div>';
+  document.body.style.cssText='margin:0;background:#000';
+}
+</script>
 <div id="vig"></div>
 <div class="hud" id="mapW"><canvas id="map" width="380" height="380"></canvas></div>
 <div class="hud" id="stars"><span id="sc">0 / 20</span><small>סמלים</small></div>
